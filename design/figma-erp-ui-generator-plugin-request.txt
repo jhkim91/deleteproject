@@ -1,0 +1,40 @@
+@figma-erp-ui-generator-plugin-request.md
+@erp-figma-schema.json
+
+첨부한 개발 요청서와 공통 JSON Schema를 기반으로 ERP UI 정의서 자동 생성용 Figma Plugin을 만들어 줘.
+
+기존 ERP 프로젝트에서 AS-IS 실제 소스를 분석하여 공통 Schema에 맞는 설계 JSON을 생성할 예정이야.
+
+Plugin은 해당 JSON 파일을 업로드받아 지정된 Figma 에셋과 예시 UI 정의서만 사용하여 실제 편집 가능한 Figma 디자인을 생성해야 해.
+
+개발 시작 시 나에게 다음 두 가지 링크를 요청해.
+
+- 공통 에셋 Figma 링크
+- 결과물 기준이 되는 예시 UI 정의서 Frame 링크
+
+최초 제공한 링크는 Plugin의 기본값으로 설정하고, 이후 사용자가 설정에서 변경할 수 있도록 해.
+
+주요 요구사항:
+
+- Figma 웹 환경에서 Plugin 실행 및 JSON 파일 업로드
+- 에셋 자동 분석 및 등록
+- 컴포넌트명, Variant, Property, 계층 구조 기반 자동 매핑
+- 매핑이 불명확한 경우에만 사용자 확인
+- importComponentByKeyAsync 및 createInstance를 활용한 기존 컴포넌트 재사용
+- 예시 UI 정의서 Frame 복제 후 필요한 영역 교체
+- 실제 Page, Section, Frame, Component Instance, Text 계층 생성
+- Input, SelectBox, Grid 등 예시 데이터 표시
+- 기본값 또는 데이터가 비어 있어도 UI 요소 자체는 반드시 생성
+- 화면 요소별 ①, ② 등의 번호 및 우측 설명란 자동 생성
+- UI 상호작용, 활성화 조건, 표시 조건 등의 업무 설명 반영
+- 기존 설계 JSON 재업로드 시 ID 기반 추가 및 수정
+- 기존 사용자 수정사항 보호 및 중복 생성 방지
+- 생성 전후 JSON 및 실제 Figma 레이어 검증
+
+지정된 에셋 및 예시 UI 정의서 외의 임의 디자인을 생성하지 마. 필요한 에셋이 없다면 누락 항목을 명확하게 보고해 줘.
+
+공통 JSON Schema는 ERP 프로젝트에서도 동일하게 사용할 예정이므로 독자적으로 변경하지 마.
+
+먼저 최소 기능을 구현하여 실제 Figma Plugin 환경에서 JSON 업로드, 에셋 Instance 생성, 템플릿 복제 및 설명란 생성을 검증해.
+
+최소 기능 검증 성공 후 전체 기능을 확장하고, Plugin 설치 및 사용 방법, 에셋 자동 매핑 결과, 실제 생성 결과, 테스트 및 제한사항을 보고해 줘.
